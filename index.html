@@ -1,1 +1,29 @@
-/mnt/project-files/crm-login/index.html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>3x4 CRM ログイン中…</title>
+<style>body{font-family:'Hiragino Sans',sans-serif;background:#fbfbfb;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;font-size:14px}</style>
+</head>
+<body>
+<p id="msg">ログイン中…</p>
+<script>
+/*
+ * 3x4 CRM のログイン中継ページ。
+ * Googleのログイン画面から戻ってきた code と state だけを、CRM本体へ渡します。
+ * (Googleが付ける authuser などを付けずに渡すため。複数アカウントでも止まらないように)
+ * データや秘密の値はここにはありません。
+ */
+var APP = 'https://script.google.com/macros/s/AKfycbySLGc4OwlvRrnecQyMbv-H6hIWqnQoQDA2sCRyDE3tt39fmR8uPMSvD7ir_90q9-pL/exec';
+(function () {
+  var q = new URLSearchParams(location.search);
+  var out = new URLSearchParams();
+  ['code', 'state', 'error'].forEach(function (k) { if (q.get(k)) out.set(k, q.get(k)); });
+  if (!out.toString()) { document.getElementById('msg').innerHTML = '<a href="' + APP + '">CRMを開く</a>'; return; }
+  location.replace(APP + '?' + out.toString());
+})();
+</script>
+</body>
+</html>
